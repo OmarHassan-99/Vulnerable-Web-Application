@@ -1,0 +1,11 @@
+openapi: 3.0.3
+info:
+  title: Vulnerable Web Application API
+  version: 1.0.0
+  description: REST API documentation generated from source analysis.
+servers:
+  - url: http://127.0.0.1/Vulnerable-Web-Application
+    description: Target application server
+paths: {}
+components:
+  schemas: {}
