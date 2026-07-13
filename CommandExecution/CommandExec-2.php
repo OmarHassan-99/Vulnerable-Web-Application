@@ -22,7 +22,13 @@
       $target =$_GET["typeBox"];
       $substitutions = array('&&' => '',';'  => '','/' => '','\\' => '' );
       $target = str_replace(array_keys($substitutions),$substitutions,$target);
-      echo shell_exec($target);
+      // Whitelist approach for command execution
+      $allowed_commands = array('ls', 'pwd', 'whoami', 'date', 'echo');
+      if(in_array($target, $allowed_commands)) {
+        echo shell_exec($target . ' 2>&1');
+      } else {
+        echo "Command not allowed.";
+      }
       if($_GET["typeBox"] == "Trochilidae")
         echo "Welldone! You did great job.";
     }
